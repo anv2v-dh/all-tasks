@@ -1,0 +1,371 @@
+/* my todo app styles */
+
+:root {
+  --primary-color: #6b4423;
+  --bg-color: #f4e3c9;
+  --text-color: #0e2c4f;
+  --card-bg: #fdf6ea;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Segoe UI", Tahoma, Verdana, sans-serif;
+}
+
+/* layout - using grid for the sidebar + main split, learned this from tutorial 2 */
+.root-container {
+  display: grid;
+  grid-template-columns: 1fr 4fr;
+}
+
+main {
+  padding: 1rem 2rem;
+}
+
+main > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* sidebar */
+aside {
+  background-color: var(--text-color);
+  min-height: 100vh;
+  color: var(--bg-color);
+  padding: 1rem;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.app-logo {
+  position: relative;
+  left: 9.5rem;
+}
+
+.app-brand {
+  position: relative;
+  left: -2.5rem;
+}
+
+menu.sidebar-menu {
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  list-style-type: none;
+  padding: 0.5rem 1rem;
+  border-radius: 2px;
+  font-size: 16px;
+}
+
+.sidebar-menu li button {
+  background-color: transparent;
+  color: inherit;
+  font-size: 1rem;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.sidebar-menu li button:hover {
+  text-decoration: underline;
+}
+
+.sidebar-menu .selected {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* footer stays at the bottom left, fixed position like the tutorial showed */
+.page-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  padding: 1rem;
+  font-size: 0.8rem;
+}
+
+/* buttons */
+.btn {
+  padding: 0.5rem 1rem;
+  border: solid 1px var(--text-color);
+  border-radius: 3px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border: solid 1px var(--primary-color);
+  color: var(--bg-color);
+}
+
+.btn-primary:hover {
+  background-color: #543219;
+}
+
+.btn-secondary {
+  background-color: white;
+  color: var(--primary-color);
+  border: solid 1px var(--primary-color);
+}
+
+.btn-secondary:hover {
+  background-color: #eee;
+}
+
+.btn-clear {
+  border: none;
+  background: transparent;
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+/* summary cards */
+#summary-container {
+  margin-top: 1rem;
+  display: flex;
+  width: 100%;
+}
+
+.summary-card {
+  padding: 2rem;
+  margin: 0.5rem;
+  background-color: #dbd7c0;
+  border-radius: 3px;
+  font-size: large;
+  font-weight: bold;
+  text-align: center;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  flex-grow: 1;
+}
+
+/* task cards */
+.task-list {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  padding: 0;
+}
+
+.task-list li {
+  list-style-type: none;
+}
+
+.task-card {
+  background-color: var(--card-bg);
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  margin: 1rem;
+}
+
+.task-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-card p {
+  max-height: 5rem;
+  min-height: 5rem;
+  overflow: hidden;
+}
+
+.task-title {
+  margin: 0.75rem 0;
+}
+
+.task-card footer {
+  min-height: 34px;
+}
+
+/* status colors - did this last since it took a while to get right */
+.task-card.status-inprogress {
+  border-left: 5px solid var(--text-color);
+}
+
+.task-card.status-completed {
+  border-left: 5px solid green;
+  background-color: #eef7ee;
+}
+
+.task-card.status-completed .task-title {
+  text-decoration: line-through;
+  color: gray;
+}
+
+.task-card.status-deleted {
+  border-left: 5px solid red;
+  background-color: #fbeaea;
+  opacity: 0.6;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+.badge-inprogress {
+  background-color: #cfe3f7;
+  color: var(--text-color);
+}
+
+.badge-completed {
+  background-color: #e2f3e2;
+  color: green;
+}
+
+.badge-deleted {
+  background-color: #fbdcdc;
+  color: red;
+}
+
+/* utility stuff */
+.text-muted {
+  color: gray;
+}
+.text-sm {
+  font-size: 0.75rem;
+}
+.text-lg {
+  font-size: 2em;
+}
+.text-right {
+  text-align: right;
+}
+.hidden {
+  display: none !important;
+}
+
+/* form / modal */
+.form-group {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 5px;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  border: solid 1px #ccc;
+  border-radius: 4px;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(107, 68, 35, 0.2);
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 5rem;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.modal {
+  background-color: var(--bg-color);
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  width: min(90%, 420px);
+}
+
+.modal header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* responsive - copied the breakpoints from the tutorial reference */
+@media (max-width: 1024px) {
+  .root-container {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    min-height: auto;
+  }
+
+  .page-footer {
+    position: static;
+  }
+
+  menu.sidebar-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .task-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .task-list {
+    grid-template-columns: 1fr;
+  }
+
+  .task-card footer {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .task-card footer .btn {
+    width: 100%;
+  }
+
+  #summary-container {
+    flex-wrap: wrap;
+  }
+
+  .summary-card {
+    min-width: 140px;
+  }
+}
